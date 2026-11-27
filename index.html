@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biiel Cort's — Barbearia em Poloni-SP</title>
+<meta name="description" content="Biiel Cort's — especialista em cabelo, barba e sobrancelhas em Poloni-SP. Fade, platinado, tranças e freestyle. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Biiel Cort's">
+<meta property="og:title" content="Biiel Cort's — Barbearia em Poloni-SP">
+<meta property="og:description" content="Fade na régua, platinado, tranças e freestyle. Agende seu horário pelo WhatsApp.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="assets/img/fade-perfil.webp" type="image/webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"Biiel Cort's","description":"Especialista em cabelo, barba e sobrancelhas. Fade, platinado, tranças e freestyle.","image":"assets/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Poloni","addressRegion":"SP","addressCountry":"BR"},"sameAs":["https://www.instagram.com/biiell_cortees/"],"knowsAbout":["Corte masculino","Fade","Barba","Sobrancelha","Platinado","Tranças","Freestyle"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  urbano, confiante, com fé — barbearia de rua com acabamento de estúdio
+   IDEA   a vitrine de uma barbearia à noite: neon do poste, luz dourada, fotos como cartazes
+   PICTURE os cortes reais do Biiel em tela cheia, trocando como um letreiro
+   COLOUR preto profundo, dourado latão, poste vermelho/azul só como assinatura
+   TYPE   Anton (cartaz), Playfair itálico (voz), Inter (interface) */
+:root{
+  --bg:#0A0A0B;--bg2:#101012;--raised:#17171A;--hover:#1F1F23;--line:#26262B;--line2:#36363D;
+  --ink:#F4EFE8;--muted:#ABA59C;--subtle:#8A847C;
+  --gold:#C9A063;--gold2:#E2C08A;--gold-soft:rgba(201,160,99,.12);--on-gold:#141210;
+  --red:#C8322F;--blue:#2B4C9B;--wa:#25D366;
+  --poster:"Anton","Impact",sans-serif;--display:"Playfair Display",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+::selection{background:var(--gold);color:var(--on-gold)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--sans);color:var(--gold)}
+.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
+h1,h2,h3{margin:0;font-weight:400}
+.h2{font:400 clamp(44px,7vw,96px)/.92 var(--poster);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+.h2 i{font:italic 500 .62em/1 var(--display);text-transform:none;color:var(--gold);letter-spacing:0}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:56ch}
+
+/* grain */
+body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;border:1px solid transparent;font:600 14px/1 var(--sans);letter-spacing:.02em;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s,transform .4s var(--ease)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .4s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-gold{background:var(--gold);color:var(--on-gold)}
+.btn-gold::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);border-radius:inherit;transition:transform .5s var(--ease)}
+.btn-gold:hover::before{transform:none}
+.btn-line{border-color:var(--line2);color:var(--ink)}
+.btn-line::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn-line:hover{color:var(--on-gold);border-color:var(--gold)}.btn-line:hover::before{transform:none}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path 1.1s var(--ease);clip-path:inset(0 0 0 0)}
+#pre.out{clip-path:inset(0 0 100% 0)}
+.pre-in{text-align:center}
+.pre-name{font:clamp(56px,12vw,140px)/.9 var(--poster);letter-spacing:.01em;display:flex;overflow:hidden}
+.pre-name span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
+.pre-name span.g{color:var(--gold)}
+@keyframes up{to{transform:none}}
+.pre-bar{height:3px;margin-top:22px;border-radius:2px;background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#fff 8px 16px,var(--blue) 16px 24px,#fff 24px 32px);background-size:45px 45px;animation:bar .6s linear infinite;width:0;transition:width .2s}
+@keyframes bar{to{background-position:45px 0}}
+.pre-pct{margin-top:12px;font:600 12px var(--sans);color:var(--muted);letter-spacing:.2em}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;transition:transform .5s var(--ease),background .4s,border-color .4s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(10,10,11,.78);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-color:var(--line)}
+.hdr.hide{transform:translateY(-100%)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font:26px/1 var(--poster);letter-spacing:.04em}
+.logo b{font-weight:400;color:var(--gold)}
+.pole{width:10px;height:30px;border-radius:5px;border:1px solid var(--gold);background:repeating-linear-gradient(-45deg,var(--red) 0 4px,#fff 4px 8px,var(--blue) 8px 12px,#fff 12px 16px);background-size:100% 23px;animation:pl 1.4s linear infinite}
+@keyframes pl{to{background-position:0 23px}}
+.menu{display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(23,23,26,.6)}
+.menu a{padding:9px 16px;border-radius:999px;font:500 14px var(--sans);color:var(--muted);transition:color .25s,background .25s}
+.menu a:hover,.menu a.on{color:var(--ink);background:var(--hover)}
+.nav .btn{height:46px;padding:0 20px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:var(--ink);transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:19px}.burger i:last-child{top:27px}
+.burger[aria-expanded=true] i:first-child{top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{top:23px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:55;background:var(--bg);padding:110px 24px 32px;display:flex;flex-direction:column;justify-content:space-between;clip-path:circle(0% at calc(100% - 44px) 38px);transition:clip-path .8s var(--ease)}
+.drawer.open{clip-path:circle(160% at calc(100% - 44px) 38px)}
+.drawer nav a{display:flex;justify-content:space-between;align-items:baseline;font:clamp(40px,11vw,64px)/1.08 var(--poster);text-transform:uppercase;border-bottom:1px solid var(--line);padding:8px 0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .7s var(--ease)}
+.drawer nav a small{font:500 13px var(--sans);color:var(--subtle)}
+.drawer.open nav a{opacity:1;transform:none}
+.drawer.open nav a:nth-child(2){transition-delay:.06s}.drawer.open nav a:nth-child(3){transition-delay:.12s}.drawer.open nav a:nth-child(4){transition-delay:.18s}.drawer.open nav a:nth-child(5){transition-delay:.24s}.drawer.open nav a:nth-child(6){transition-delay:.3s}
+.drawer .btn{width:100%}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--ease)}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center 25%;transform:scale(1.18);filter:saturate(.9) contrast(1.05)}
+.slide.on img{animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.18) translate(0,0)}to{transform:scale(1.04) translate(-1.5%,1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(10,10,11,.7) 0%,rgba(10,10,11,.15) 30%,rgba(10,10,11,.35) 55%,rgba(10,10,11,.96) 92%),
+  radial-gradient(120% 80% at 15% 100%,rgba(201,160,99,.22),transparent 55%)}
+.hero-in{position:relative;z-index:2;padding-bottom:clamp(40px,7vh,80px)}
+@media (min-width:1024px){.slides{left:auto;width:52%}.hero::before{background:linear-gradient(90deg,var(--bg) 46%,rgba(10,10,11,.55) 58%,rgba(10,10,11,0) 75%),linear-gradient(180deg,rgba(10,10,11,.6) 0%,transparent 25%,transparent 70%,var(--bg) 100%),radial-gradient(80% 70% at 10% 90%,rgba(201,160,99,.16),transparent 60%)}}
+.hero h1{font:400 clamp(84px,19vw,280px)/.8 var(--poster);text-transform:uppercase;letter-spacing:-.005em;margin:20px 0 26px}
+.hero h1 .row{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .row>span{display:inline-block;transform:translateY(105%)}
+.hero h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero h1 .g{color:var(--gold)}
+.hero-foot{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+.hero .lead{margin:0 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-side{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.dots{display:flex;gap:8px}
+.dots button{width:36px;height:3px;border:0;border-radius:2px;background:var(--line2);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.dots button.on::after{animation:fill 6s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.slide-cap{font:500 13px var(--sans);color:var(--muted)}
+.slide-cap b{color:var(--ink);font-weight:600}
+.reveal-hero{opacity:0;transform:translateY(24px)}
+
+/* marquee */
+.mq{padding:26px 0;border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;display:grid;gap:10px}
+.mq-row{display:flex;width:max-content;gap:40px;will-change:transform}
+.mq-row span{display:flex;align-items:center;gap:40px;font:clamp(36px,5vw,64px)/1 var(--poster);text-transform:uppercase;white-space:nowrap}
+.mq-row span::after{content:"";width:14px;height:14px;background:var(--gold);transform:rotate(45deg);flex:none}
+.mq-row.o span{color:transparent;-webkit-text-stroke:1px var(--line2)}
+.mq-row.o span::after{background:var(--line2)}
+
+/* manifesto */
+.manifesto{padding:clamp(100px,16vw,200px) 0}
+.manifesto p{font:400 clamp(30px,4.6vw,64px)/1.12 var(--display);margin:28px 0 0;text-wrap:balance}
+.manifesto .w{opacity:.14;transition:opacity .3s}
+.manifesto .w.lit{opacity:1}
+.manifesto .w.gold{color:var(--gold);font-style:italic}
+
+/* services list */
+.sec{padding:clamp(80px,11vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head .lead{margin:0;justify-self:end}
+.svc-list{border-top:1px solid var(--line)}
+.svc{position:relative;display:grid;grid-template-columns:70px 1.3fr 1.6fr auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .5s var(--ease)}
+.svc::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--gold-soft),transparent 70%);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.svc:hover{padding-left:24px}.svc:hover::before{transform:none}
+.svc .n{font:500 13px var(--sans);color:var(--subtle)}
+.svc h3{font:400 clamp(34px,4vw,56px)/1 var(--poster);text-transform:uppercase;transition:color .3s}
+.svc:hover h3{color:var(--gold)}
+.svc p{margin:0;color:var(--muted);font-size:15px;max-width:44ch}
+.svc .go{width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:all .4s var(--ease)}
+.svc .go svg{width:20px;height:20px;transition:transform .4s var(--ease)}
+.svc:hover .go{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.svc:hover .go svg{transform:rotate(-45deg)}
+.svc .thumb{display:none}
+.float{position:fixed;left:0;top:0;z-index:40;width:280px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .35s,transform .5s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.float img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.float img.on{opacity:1}
+
+/* gallery horizontal */
+.gal{background:var(--bg2);position:relative;overflow:hidden}
+.gal-pin{position:relative;z-index:1;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:90px 0 40px}
+.gal-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.gal-ctrl{display:flex;gap:10px;align-items:center}
+.gal-ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;display:grid;place-items:center;transition:all .3s}
+.gal-ctrl button:hover{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+.gal-ctrl svg{width:20px;height:20px}
+.gal-count{font:600 13px var(--sans);color:var(--muted);margin-right:8px;font-variant-numeric:tabular-nums}
+.track{display:flex;gap:20px;padding-inline:max(20px,calc((100vw - 1240px)/2));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:none;width:clamp(240px,min(30vw,(100svh - 360px)*.75),420px);scroll-snap-align:center;cursor:zoom-in}
+.card .ph{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--raised)}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.02)}
+.card .tag{position:absolute;top:14px;left:14px;padding:7px 12px;border-radius:999px;background:rgba(10,10,11,.7);backdrop-filter:blur(8px);font:600 12px var(--sans);color:var(--gold2)}
+.card .zoom{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;transform:scale(0);transition:transform .45s var(--ease)}
+.card:hover .zoom{transform:scale(1)}
+.card .zoom svg{width:18px;height:18px}
+.card h3{font:400 30px/1 var(--poster);text-transform:uppercase;margin:18px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.ghost{position:absolute;bottom:-.12em;left:0;font:clamp(160px,30vw,420px)/.8 var(--poster);color:transparent;-webkit-text-stroke:1px var(--line);white-space:nowrap;pointer-events:none;will-change:transform}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:95;background:rgba(6,6,7,.96);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.open{opacity:1;visibility:visible}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.lb-top span{font:600 13px var(--sans);color:var(--muted)}
+.lb-stage{display:grid;place-items:center;padding:0 20px;overflow:hidden}
+.lb-stage img{max-height:78svh;max-width:min(620px,100%);border-radius:10px;transform:scale(.92);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.lb.open .lb-stage img.ready{transform:none;opacity:1}
+.lb-bot{display:flex;justify-content:center;gap:12px;padding:18px}
+.icon-btn{width:52px;height:52px;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;display:grid;place-items:center;transition:all .3s}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.icon-btn svg{width:20px;height:20px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,110px);align-items:center}
+.about-media{position:relative}
+.about-media .frame{border-radius:12px;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.about-media.in .frame{clip-path:inset(0)}
+.about-media img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.25);transition:transform 1.8s var(--ease)}
+.about-media.in img{transform:scale(1)}
+.seal{position:absolute;right:-26px;top:40px;width:140px;height:140px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.seal svg{position:absolute;inset:0;animation:spin 16s linear infinite}
+.seal text{font:700 10px var(--sans);letter-spacing:.3em;fill:var(--on-gold)}
+.seal b{font:400 44px/1 var(--poster)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about blockquote{margin:28px 0 22px;font:italic 400 clamp(26px,3vw,36px)/1.3 var(--display)}
+.about blockquote::before{content:"“";display:block;font:400 90px/.6 var(--display);color:var(--gold);margin-bottom:14px}
+.about p{color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:32px}
+.pillars div{padding:20px 16px;border:1px solid var(--line);border-radius:10px;transition:border-color .3s,background .3s}
+.pillars div:hover{border-color:var(--gold);background:var(--gold-soft)}
+.pillars b{display:block;font:400 26px/1 var(--poster);text-transform:uppercase;color:var(--gold)}
+.pillars span{font-size:13px;color:var(--muted)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.nums div{padding:clamp(28px,4vw,52px) 16px;border-right:1px solid var(--line);text-align:center}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:400 clamp(52px,7vw,96px)/1 var(--poster);font-variant-numeric:tabular-nums}
+.nums b em{font-style:normal;color:var(--gold)}
+.nums div>span{font-size:14px;color:var(--muted)}
+
+/* booking */
+.book{display:grid;grid-template-columns:1.25fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2)}
+.book-form{padding:clamp(28px,4.5vw,56px)}
+.step{margin-top:30px}
+.step-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;font:600 15px var(--sans)}
+.step-h i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--sans);font-style:normal;border:1px solid var(--line2);color:var(--muted);transition:all .3s}
+.step.done .step-h i{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--raised);cursor:pointer;font:500 14px var(--sans);transition:all .25s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:12px;border:1px solid var(--line2);background:var(--raised);cursor:pointer;transition:all .25s}
+.day small{font:600 11px var(--sans);color:var(--muted)}
+.day b{font:400 24px/1 var(--poster)}
+.day:hover{border-color:var(--gold)}
+.day[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.day[aria-pressed=true] small{color:var(--on-gold)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.field{margin-top:30px}
+.field label{display:block;font:600 15px var(--sans);margin-bottom:10px}
+.field input{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--raised);color:var(--ink);font:400 16px var(--sans)}
+.field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.summary{position:relative;padding:clamp(28px,4.5vw,56px);display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;isolation:isolate}
+.summary>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.summary::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,11,.2),rgba(10,10,11,.95) 60%)}
+.ticket{border:1px solid var(--line2);border-radius:14px;padding:22px;background:rgba(16,16,18,.75);backdrop-filter:blur(10px)}
+.ticket h3{font:400 30px/1 var(--poster);text-transform:uppercase;margin-bottom:14px}
+.ticket dl{margin:0 0 20px;display:grid;gap:10px}
+.ticket dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line2);padding-bottom:10px;font-size:14px}
+.ticket dt{color:var(--muted)}
+.ticket dd{margin:0;font-weight:600;text-align:right}
+.ticket dd.empty{color:var(--subtle);font-weight:400}
+.ticket .btn{width:100%;background:var(--wa);color:#06210F}
+.ticket .btn::before{background:var(--ink)}
+.ticket .btn[aria-disabled=true]{background:var(--hover);color:var(--subtle);pointer-events:none}
+.ticket small{display:block;text-align:center;margin-top:10px;color:var(--subtle);font-size:13px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.c-card{padding:30px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);transition:transform .4s var(--ease),border-color .3s}
+.c-card:hover{transform:translateY(-6px);border-color:var(--line2)}
+.c-card svg{width:30px;height:30px;color:var(--gold)}
+.c-card h3{font:400 30px/1 var(--poster);text-transform:uppercase;margin:22px 0 8px}
+.c-card p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.hours{list-style:none;margin:0 0 18px;padding:0;color:var(--muted);font-size:15px;display:grid;gap:6px}
+.c-card a{font:600 14px var(--sans);color:var(--gold);display:inline-flex;gap:8px;align-items:center}
+
+/* footer */
+footer{padding:80px 0 120px;border-top:1px solid var(--line);overflow:hidden}
+.big{font:clamp(80px,20vw,300px)/.8 var(--poster);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;margin-bottom:40px}
+.big b{font-weight:400;color:var(--gold)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--subtle);font-size:14px}
+.foot a:hover{color:var(--gold)}
+
+/* fab */
+.fab{position:fixed;right:18px;bottom:18px;z-index:70;height:60px;padding:0 22px 0 18px;border-radius:999px;background:var(--wa);color:#06210F;display:flex;align-items:center;gap:10px;font:700 14px var(--sans);box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translateY(120px);transition:transform .6s var(--ease)}
+.fab.show{transform:none}
+.fab svg{width:26px;height:26px;fill:currentColor}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--wa);animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{to{transform:scale(1.25,1.5);opacity:0}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:99;width:10px;height:10px;border-radius:50%;background:var(--gold);pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .35s var(--ease),height .35s var(--ease)}
+.cur.big{width:64px;height:64px}
+@media (hover:none){.cur,.float{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+
+/* skip + progress */
+.skip{position:fixed;left:12px;top:-60px;z-index:120;background:var(--gold);color:var(--on-gold);padding:12px 18px;border-radius:8px;font-weight:600;transition:top .3s}
+.skip:focus{top:12px}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:65;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+
+/* service price */
+.svc .ttl{display:flex;flex-direction:column;gap:6px}
+.svc .pr{font:600 13px var(--sans);color:var(--gold)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,7vw,110px);align-items:start}
+.exp-side{position:sticky;top:120px}
+.exp-side .lead{margin-top:22px}
+.exp-list{list-style:none;margin:0;padding:0;counter-reset:e}
+.exp-list li{position:relative;padding:34px 0 34px 92px;border-bottom:1px solid var(--line)}
+.exp-list li:first-child{border-top:1px solid var(--line)}
+.exp-list li::before{counter-increment:e;content:"0" counter(e);position:absolute;left:0;top:30px;font:400 52px/1 var(--poster);color:transparent;-webkit-text-stroke:1px var(--gold);transition:color .5s}
+.exp-list li.in::before{color:var(--gold)}
+.exp-list h3{font:400 32px/1 var(--poster);text-transform:uppercase;margin-bottom:10px}
+.exp-list p{margin:0;color:var(--muted);max-width:52ch}
+
+/* care tips */
+.care{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tip{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .3s}
+.tip:hover{transform:translateY(-8px);border-color:var(--line2)}
+.tip .ph{aspect-ratio:4/3;overflow:hidden}
+.tip .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tip:hover .ph img{transform:scale(1.08)}
+.tip .bd{padding:22px 22px 26px}
+.tip small{font:600 12px var(--sans);color:var(--gold)}
+.tip h3{font:400 28px/1 var(--poster);text-transform:uppercase;margin:8px 0 14px}
+.tip ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.tip li{position:relative;padding-left:22px;font-size:14px;color:var(--muted);line-height:1.5}
+.tip li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border:1.5px solid var(--gold);transform:rotate(45deg)}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,7vw,110px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font:600 clamp(17px,1.6vw,20px)/1.35 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);position:relative;transition:all .4s var(--ease)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:transform .4s var(--ease)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq summary:hover{color:var(--gold2)}
+.faq .ans{overflow:hidden;color:var(--muted);padding:0 56px 26px 0;max-width:62ch}
+.faq .ans p{margin:0}
+
+/* instagram band */
+.insta{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:radial-gradient(90% 120% at 100% 0%,rgba(201,160,99,.16),transparent 55%),var(--bg2);padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.insta h2{font:400 clamp(40px,6vw,84px)/.92 var(--poster);text-transform:uppercase;margin:16px 0 18px;overflow-wrap:anywhere}
+.insta h2 b{font-weight:400;color:var(--gold)}
+.insta p{color:var(--muted);margin:0 0 28px;max-width:44ch}
+.insta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;transform:rotate(-4deg)}
+.insta-grid a{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative}
+.insta-grid a:nth-child(3n+2){transform:translateY(24px)}
+.insta-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .4s}
+.insta-grid a:hover img{transform:scale(1.1);filter:brightness(.7)}
+
+@media (max-width:1023px){
+  .exp,.faq-wrap{grid-template-columns:1fr}.exp-side{position:static}
+  .care{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .insta{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .care{grid-template-columns:1fr}
+  .exp-list li{padding-left:70px}.exp-list li::before{font-size:40px}
+  .faq .ans{padding-right:0}
+  .insta-grid{transform:none}
+}
+
+@media (max-width:1023px){
+  .hero::before{background:linear-gradient(180deg,rgba(10,10,11,.75) 0%,rgba(10,10,11,.3) 22%,rgba(10,10,11,.55) 42%,rgba(10,10,11,.9) 62%,var(--bg) 100%)}
+  .menu,.nav>.btn{display:none}.burger{display:block}
+  .hero-foot{grid-template-columns:1fr}.hero-side{align-items:flex-start}
+  .sec-head{grid-template-columns:1fr}.sec-head .lead{justify-self:start}
+  .svc{grid-template-columns:1fr auto;gap:8px 16px;padding:22px 0}
+  .svc:hover{padding-left:0}
+  .svc .n{display:none}.svc p{grid-column:1/-1;grid-row:2}
+  .svc .thumb{display:block;grid-column:1/-1;grid-row:3;height:0;overflow:hidden;border-radius:10px;transition:height .5s var(--ease)}
+  .svc.open .thumb{height:220px}
+  .svc .thumb img{width:100%;height:220px;object-fit:cover}
+  .about{grid-template-columns:1fr}.seal{right:12px;top:auto;bottom:-30px;width:116px;height:116px}.seal b{font-size:36px}
+  .nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .book{grid-template-columns:1fr}.summary{min-height:440px}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .cta-row .btn{flex:1 1 100%}
+  .gal-pin{height:auto;padding:80px 0 60px}
+  .card{width:78vw}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pillars{grid-template-columns:1fr}
+  .fab span{display:none}.fab{width:60px;padding:0;justify-content:center}
+  .hero h1 .stroke{-webkit-text-stroke-width:1.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.reveal-hero,.hero h1 .row>span{opacity:1!important;transform:none!important}.about-media .frame{clip-path:none}}
+</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><div class="pre-in">
+  <div class="pre-name"><span>B</span><span style="animation-delay:.04s">I</span><span style="animation-delay:.08s">I</span><span style="animation-delay:.12s">E</span><span style="animation-delay:.16s">L</span><span style="animation-delay:.2s">&nbsp;</span><span class="g" style="animation-delay:.24s">C</span><span class="g" style="animation-delay:.28s">O</span><span class="g" style="animation-delay:.32s">R</span><span class="g" style="animation-delay:.36s">T</span><span class="g" style="animation-delay:.4s">'</span><span class="g" style="animation-delay:.44s">S</span></div>
+  <div class="pre-bar" id="preBar"></div><div class="pre-pct" id="prePct">0%</div>
+</div></div>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" id="progress"></div>
+<div class="cur" id="cur"></div>
+<div class="float" id="float"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Biiel Cort's, início"><span class="pole"></span>BIIEL <b>CORT'S</b></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#servicos">Serviços</a><a href="#cortes">Cortes</a><a href="#sobre">O barbeiro</a><a href="#agendar">Agendar</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    </nav>
+    <a href="#agendar" class="btn btn-gold magnet">Agendar horário</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <nav aria-label="Menu móvel">
+    <a href="#servicos">Serviços <small>01</small></a>
+    <a href="#cortes">Cortes <small>02</small></a>
+    <a href="#sobre">O barbeiro <small>03</small></a>
+    <a href="#agendar">Agendar <small>04</small></a>
+    <a href="#duvidas">Dúvidas <small>05</small></a>
+    <a href="#contato">Contato <small>06</small></a>
+  </nav>
+  <a href="#agendar" class="btn btn-gold">Agendar meu horário</a>
+</div>
+
+<main id="top">
+<span id="conteudo"></span>
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="slides" id="slides">
+    <div class="slide on" data-cap="Low fade texturizado"><img src="assets/img/fade-perfil.jpg" srcset="assets/img/fade-perfil-640.webp 640w, assets/img/fade-perfil.webp 1134w" sizes="(min-width:1024px) 52vw, 100vw" alt="Low fade texturizado feito pelo Biiel" fetchpriority="high"></div>
+    <div class="slide" data-cap="Platinado — nevou"><img src="assets/img/platinado.jpg" srcset="assets/img/platinado-640.webp 640w, assets/img/platinado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Cabelo platinado branco gelo"></div>
+    <div class="slide" data-cap="Tranças nagô + fade"><img src="assets/img/trancas.jpg" srcset="assets/img/trancas-640.webp 640w, assets/img/trancas.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Tranças nagô com fade lateral"></div>
+    <div class="slide" data-cap="Platinado + degradê"><img src="assets/img/platinado-2.jpg" srcset="assets/img/platinado-2-640.webp 640w, assets/img/platinado-2.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Platinado com degradê nas laterais"></div>
+  </div>
+  <div class="wrap hero-in">
+    <span class="kicker reveal-hero">Barbearia · Poloni-SP</span>
+    <h1 aria-label="Biiel Cort's">
+      <span class="row"><span class="stroke">Biiel</span></span>
+      <span class="row"><span class="g">Cort's</span></span>
+    </h1>
+    <div class="hero-foot">
+      <div>
+        <p class="lead reveal-hero">Fade na régua, platinado que neva, tranças e freestyle. Especialista em cabelo, barba e sobrancelha: você senta, e sai com um corte que tem assinatura.</p>
+        <div class="cta-row reveal-hero">
+          <a href="#agendar" class="btn btn-gold magnet">Agendar horário <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#cortes" class="btn btn-line magnet">Ver os cortes</a>
+        </div>
+      </div>
+      <div class="hero-side reveal-hero">
+        <div class="slide-cap">Agora: <b id="cap">Low fade texturizado</b></div>
+        <div class="dots" id="dots" role="tablist" aria-label="Fotos do destaque"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" aria-hidden="true">
+  <div class="mq-row" data-dir="-1"><span>Low fade</span><span>Mid fade</span><span>Platinado</span><span>Tranças</span><span>Freestyle</span><span>Barba</span><span>Sobrancelha</span><span>Low fade</span><span>Mid fade</span><span>Platinado</span><span>Tranças</span><span>Freestyle</span><span>Barba</span><span>Sobrancelha</span></div>
+  <div class="mq-row o" data-dir="1"><span>Disciplina</span><span>Foco</span><span>Execução</span><span>Fé</span><span>Disciplina</span><span>Foco</span><span>Execução</span><span>Fé</span><span>Disciplina</span><span>Foco</span><span>Execução</span><span>Fé</span></div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="wrap">
+    <span class="kicker">Manifesto</span>
+    <p id="manifesto">Cada corte é feito na calma, com fé e no detalhe. Da primeira passada da máquina ao último risco da navalha, o compromisso é um só: você sair daqui se sentindo outro.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 rv">O que sai da <i>minha</i> cadeira</h2>
+      <p class="lead rv">Seis especialidades, um padrão. Toque em um serviço para ver o resultado e agendar.</p>
+    </div>
+    <div class="svc-list" id="svcList">
+      <div class="svc rv" data-img="assets/img/low-fade.jpg" data-svc="Corte & Fade"><span class="n">01</span><div class="ttl"><h3>Corte & Fade</h3><span class="pr" data-price="Corte & Fade"></span></div><p>Low, mid e high fade, social e tesoura. Degradê liso, sem marca, com acabamento na navalha.</p><a class="go" href="#agendar" aria-label="Agendar Corte & Fade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="thumb"><img src="assets/img/low-fade.jpg" srcset="assets/img/low-fade-640.webp 640w, assets/img/low-fade.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></div></div>
+      <div class="svc rv" data-img="assets/img/navalhado.jpg" data-svc="Barba"><span class="n">02</span><div class="ttl"><h3>Barba</h3><span class="pr" data-price="Barba"></span></div><p>Desenho, alinhamento e contorno na navalha. Barba cheia ou só o acabamento.</p><a class="go" href="#agendar" aria-label="Agendar Barba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="thumb"><img src="assets/img/navalhado.jpg" srcset="assets/img/navalhado-640.webp 640w, assets/img/navalhado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></div></div>
+      <div class="svc rv" data-img="assets/img/fade-perfil.jpg" data-svc="Sobrancelha"><span class="n">03</span><div class="ttl"><h3>Sobrancelha</h3><span class="pr" data-price="Sobrancelha"></span></div><p>Limpeza e design na navalha. Natural ou com risquinho, do jeito que combina com você.</p><a class="go" href="#agendar" aria-label="Agendar Sobrancelha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="thumb"><img src="assets/img/fade-perfil.jpg" srcset="assets/img/fade-perfil-640.webp 640w, assets/img/fade-perfil.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></div></div>
+      <div class="svc rv" data-img="assets/img/platinado.jpg" data-svc="Platinado"><span class="n">04</span><div class="ttl"><h3>Platinado</h3><span class="pr" data-price="Platinado"></span></div><p>O famoso "nevou": descoloração até o branco gelo, com matização e cuidado com o fio.</p><a class="go" href="#agendar" aria-label="Agendar Platinado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="thumb"><img src="assets/img/platinado.jpg" srcset="assets/img/platinado-640.webp 640w, assets/img/platinado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></div></div>
+      <div class="svc rv" data-img="assets/img/trancas.jpg" data-svc="Tranças"><span class="n">05</span><div class="ttl"><h3>Tranças</h3><span class="pr" data-price="Tranças"></span></div><p>Nagô e tranças rasteiras com divisão precisa, combinadas com fade nas laterais.</p><a class="go" href="#agendar" aria-label="Agendar Tranças"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="thumb"><img src="assets/img/trancas.jpg" srcset="assets/img/trancas-640.webp 640w, assets/img/trancas.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></div></div>
+      <div class="svc rv" data-img="assets/img/platinado-2.jpg" data-svc="Freestyle"><span class="n">06</span><div class="ttl"><h3>Freestyle</h3><span class="pr" data-price="Freestyle"></span></div><p>Risquinhos e desenhos na máquina para quem quer sair diferente de todo mundo.</p><a class="go" href="#agendar" aria-label="Agendar Freestyle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="thumb"><img src="assets/img/platinado-2.jpg" srcset="assets/img/platinado-2-640.webp 640w, assets/img/platinado-2.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal" id="cortes">
+  <div class="gal-pin" id="galPin">
+    <div class="wrap gal-top">
+      <div><span class="kicker">Portfólio real</span><h2 class="h2" style="margin-top:16px">Trabalho que <i>fala</i></h2></div>
+      <div class="gal-ctrl"><span class="gal-count" id="galCount">01 / 06</span>
+        <button id="gPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button id="gNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Galeria de cortes">
+      <figure class="card" style="margin:0"><div class="ph"><img src="assets/img/fade-perfil.jpg" srcset="assets/img/fade-perfil-640.webp 640w, assets/img/fade-perfil.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Low fade texturizado visto de perfil" loading="lazy"><span class="tag">Fade</span><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div><h3>Low fade texturizado</h3><p>Degradê baixo com topo texturizado</p></figure>
+      <figure class="card" style="margin:0"><div class="ph"><img src="assets/img/platinado.jpg" srcset="assets/img/platinado-640.webp 640w, assets/img/platinado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Platinado branco gelo" loading="lazy"><span class="tag">Platinado</span><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div><h3>Nevou</h3><p>Platinado branco gelo</p></figure>
+      <figure class="card" style="margin:0"><div class="ph"><img src="assets/img/trancas.jpg" srcset="assets/img/trancas-640.webp 640w, assets/img/trancas.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Tranças nagô com fade" loading="lazy"><span class="tag">Tranças</span><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div><h3>Nagô + fade</h3><p>Tranças rasteiras com degradê</p></figure>
+      <figure class="card" style="margin:0"><div class="ph"><img src="assets/img/low-fade.jpg" srcset="assets/img/low-fade-640.webp 640w, assets/img/low-fade.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Low fade na régua" loading="lazy"><span class="tag">Fade</span><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div><h3>Fade na régua</h3><p>Contorno limpo e risca lateral</p></figure>
+      <figure class="card" style="margin:0"><div class="ph"><img src="assets/img/platinado-2.jpg" srcset="assets/img/platinado-2-640.webp 640w, assets/img/platinado-2.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Platinado com degradê" loading="lazy"><span class="tag">Platinado</span><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div><h3>Platinado + degradê</h3><p>Química com laterais baixas</p></figure>
+      <figure class="card" style="margin:0"><div class="ph"><img src="assets/img/navalhado.jpg" srcset="assets/img/navalhado-640.webp 640w, assets/img/navalhado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Contorno marcado na navalha" loading="lazy"><span class="tag">Navalha</span><span class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></div><h3>Contorno na navalha</h3><p>Pezinho e testa alinhados</p></figure>
+    </div>
+  </div>
+  <div class="ghost" id="ghost" aria-hidden="true">CORTES · CORTES · CORTES</div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="sobre">
+  <div class="wrap about">
+    <div class="about-media" id="aboutMedia">
+      <div class="frame"><img src="assets/img/barbeiro.jpg" srcset="assets/img/barbeiro-640.webp 640w, assets/img/barbeiro.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Biiel, o barbeiro, sorrindo e fazendo joinha" loading="lazy"></div>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 140 140"><defs><path id="c" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text><textPath href="#c">BIIEL CORT'S • POLONI-SP • DESDE A RAIZ •</textPath></text></svg><b>BC</b></div>
+    </div>
+    <div>
+      <span class="kicker rv">O barbeiro</span>
+      <h2 class="h2 rv" style="margin-top:16px">Prazer, <i>Biiel</i></h2>
+      <blockquote class="rv">O processo pode ser demorado, mas a vitória é certa.</blockquote>
+      <p class="rv">Especialista em cabelo, barba e sobrancelha, o Biiel construiu a barbearia cadeira por cadeira, com fé, trabalho e muita disciplina. Aqui ninguém é só mais um cliente: cada corte é pensado para o seu rosto, o seu estilo e o seu momento.</p>
+      <div class="pillars rv">
+        <div><b>Disciplina</b><span>em cada passada</span></div>
+        <div><b>Foco</b><span>no seu estilo</span></div>
+        <div><b>Execução</b><span>na régua</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="wrap">
+  <div class="nums rv" id="nums">
+    <div><b><span data-count="218">0</span></b><span>trabalhos postados</span></div>
+    <div><b><span data-count="855">0</span></b><span>seguidores no Instagram</span></div>
+    <div><b><span data-count="6">0</span><em>+</em></b><span>especialidades</span></div>
+    <div><b><span data-count="100">0</span><em>%</em></b><span>no detalhe</span></div>
+  </div>
+</div>
+
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experiencia">
+  <div class="wrap exp">
+    <div class="exp-side">
+      <span class="kicker rv">A experiência</span>
+      <h2 class="h2 rv" style="margin-top:16px">Do agendamento ao <i>espelho</i></h2>
+      <p class="lead rv">Sem correria e sem corte no automático. É assim que funciona cada atendimento na cadeira do Biiel.</p>
+      <a href="#agendar" class="btn btn-gold magnet rv" style="margin-top:30px">Quero agendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <ol class="exp-list">
+      <li class="rv"><h3>Você agenda</h3><p>Escolhe serviço, dia e período aqui no site. A mensagem chega pronta no WhatsApp e o horário é confirmado por lá.</p></li>
+      <li class="rv"><h3>A gente conversa</h3><p>Antes da máquina ligar, o Biiel entende o que você quer. Tem foto de referência? Traz que ajuda.</p></li>
+      <li class="rv"><h3>Execução na régua</h3><p>Degradê, navalha, desenho ou química: cada etapa feita com calma e atenção ao detalhe.</p></li>
+      <li class="rv"><h3>Saída de vitrine</h3><p>Finalização, conferida no espelho e dicas para o corte durar mais. É só postar e marcar o @biiell_cortees.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="sec" id="agendar">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 rv">Garanta sua <i>cadeira</i></h2>
+      <p class="lead rv">Escolha o serviço, o dia e o período. Sua mensagem chega prontinha no WhatsApp do Biiel.</p>
+    </div>
+    <div class="book rv">
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="step" id="st1" style="margin-top:0">
+          <div class="step-h"><i>1</i>Serviço <span style="color:var(--subtle);font-weight:400">(pode escolher mais de um)</span></div>
+          <div class="chips" id="svcChips"></div>
+        </div>
+        <div class="step" id="st2">
+          <div class="step-h"><i>2</i>Dia</div>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="step" id="st3">
+          <div class="step-h"><i>3</i>Período</div>
+          <div class="chips" id="periods"></div>
+        </div>
+        <div class="field">
+          <label for="nome">Seu nome</label>
+          <input id="nome" autocomplete="given-name" placeholder="Como o Biiel te chama?">
+        </div>
+      </form>
+      <div class="summary">
+        <img src="assets/img/ambiente.jpg" srcset="assets/img/ambiente-640.webp 640w, assets/img/ambiente.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy">
+        <div class="ticket" aria-live="polite">
+          <h3>Seu agendamento</h3>
+          <dl>
+            <div><dt>Serviço</dt><dd id="sSvc" class="empty">escolha acima</dd></div>
+            <div><dt>Dia</dt><dd id="sDay" class="empty">escolha acima</dd></div>
+            <div><dt>Período</dt><dd id="sPer" class="empty">escolha acima</dd></div>
+            <div id="sTotRow" hidden><dt>Estimativa</dt><dd id="sTot" style="color:var(--gold)"></dd></div>
+          </dl>
+          <a class="btn" id="sendWa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+            <svg viewBox="0 0 32 32" fill="currentColor" stroke="none"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>
+            Enviar no WhatsApp</a>
+          <small id="hint">Escolha serviço, dia e período para liberar</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CARE -->
+<section class="sec" id="cuidados" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 rv">Cuida em <i>casa</i></h2>
+      <p class="lead rv">O corte sai daqui perfeito. Com esses cuidados, ele continua assim por mais tempo.</p>
+    </div>
+    <div class="care">
+      <article class="tip rv"><div class="ph"><img src="assets/img/low-fade.jpg" srcset="assets/img/low-fade-640.webp 640w, assets/img/low-fade.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Low fade recém-feito" loading="lazy"></div><div class="bd"><small>Fade</small><h3>Degradê sempre novo</h3><ul><li>Retoque a cada 2 a 3 semanas para o degradê não perder a forma.</li><li>Lave com água morna ou fria e seque com a toalha sem esfregar.</li><li>Use pomada ou cera na medida: pouco produto, bem espalhado.</li></ul></div></article>
+      <article class="tip rv"><div class="ph"><img src="assets/img/platinado.jpg" srcset="assets/img/platinado-640.webp 640w, assets/img/platinado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Platinado branco" loading="lazy"></div><div class="bd"><small>Platinado</small><h3>Nevou sem amarelar</h3><ul><li>Shampoo matizador 1 a 2 vezes por semana segura o branco.</li><li>Hidratação semanal, porque fio descolorido pede cuidado.</li><li>Evite cloro de piscina e sol forte sem proteção nos primeiros dias.</li></ul></div></article>
+      <article class="tip rv"><div class="ph"><img src="assets/img/trancas.jpg" srcset="assets/img/trancas-640.webp 640w, assets/img/trancas.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Tranças nagô" loading="lazy"></div><div class="bd"><small>Tranças</small><h3>Trança firme</h3><ul><li>Durma de touca de cetim ou durag para não arrepiar.</li><li>Hidrate o couro cabeludo entre as tranças com óleo leve.</li><li>Não passe do tempo: trança velha puxa e quebra o fio.</li></ul></div></article>
+      <article class="tip rv"><div class="ph"><img src="assets/img/navalhado.jpg" srcset="assets/img/navalhado-640.webp 640w, assets/img/navalhado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="Contorno feito na navalha" loading="lazy"></div><div class="bd"><small>Barba e contorno</small><h3>Linha sempre limpa</h3><ul><li>Óleo ou balm todo dia deixa a barba macia e sem coceira.</li><li>Não tente refazer o contorno em casa: risco torto não volta.</li><li>Pentear no sentido dos fios ajuda a manter o desenho.</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="duvidas" style="padding-top:0">
+  <div class="wrap faq-wrap">
+    <div>
+      <span class="kicker rv">Dúvidas</span>
+      <h2 class="h2 rv" style="margin-top:16px">Perguntas <i>frequentes</i></h2>
+      <p class="lead rv" style="margin-top:22px">Não achou sua resposta? Chama no WhatsApp que o Biiel responde.</p>
+    </div>
+    <div class="faq rv">
+      <details><summary>Como faço para agendar?<i></i></summary><div class="ans"><p>Vá até a seção "Garanta sua cadeira", escolha serviço, dia e período e toque em "Enviar no WhatsApp". A mensagem já vai pronta e o horário é confirmado pelo próprio Biiel.</p></div></details>
+      <details><summary>Preciso agendar ou posso chegar direto?<i></i></summary><div class="ans"><p>O atendimento é com hora marcada, para ninguém ficar esperando e cada corte ter o tempo que merece. Agende antes de vir.</p></div></details>
+      <details><summary>Quanto custa cada serviço?<i></i></summary><div class="ans"><p id="faqPreco">Os valores são passados pelo WhatsApp junto com a confirmação do horário.</p></div></details>
+      <details><summary>Atende criança?<i></i></summary><div class="ans"><p>Sim. Tem muito corte infantil no Instagram do Biiel, do degradê ao risquinho na lateral.</p></div></details>
+      <details><summary>Posso levar uma foto de referência?<i></i></summary><div class="ans"><p>Pode e deve. Uma foto ajuda a acertar exatamente o que você imagina, e o Biiel adapta o corte ao formato do seu rosto e ao seu tipo de cabelo.</p></div></details>
+      <details><summary>Onde fica a barbearia?<i></i></summary><div class="ans"><p id="faqEnd">Em Poloni-SP. O endereço completo é enviado no WhatsApp junto com a confirmação do horário.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="insta rv">
+      <div>
+        <span class="kicker">Instagram</span>
+        <h2>@biiell_<b>cortees</b></h2>
+        <p>Corte novo todo dia nos stories, bastidores da barbearia e muita motivação. Segue lá para ver o próximo antes de todo mundo.</p>
+        <a class="btn btn-gold magnet" href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener">Seguir no Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+      <div class="insta-grid" aria-label="Últimos cortes no Instagram">
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="assets/img/fade-perfil.jpg" srcset="assets/img/fade-perfil-640.webp 640w, assets/img/fade-perfil.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="assets/img/platinado.jpg" srcset="assets/img/platinado-640.webp 640w, assets/img/platinado.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="assets/img/trancas.jpg" srcset="assets/img/trancas-640.webp 640w, assets/img/trancas.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="assets/img/low-fade.jpg" srcset="assets/img/low-fade-640.webp 640w, assets/img/low-fade.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="assets/img/barbeiro.jpg" srcset="assets/img/barbeiro-640.webp 640w, assets/img/barbeiro.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></a>
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener" aria-label="Ver no Instagram"><img src="assets/img/platinado-2.jpg" srcset="assets/img/platinado-2-640.webp 640w, assets/img/platinado-2.webp 1134w" sizes="(min-width:1024px) 40vw, 92vw" alt="" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h2 rv">Te espero na <i>cadeira</i></h2></div>
+    <div class="contact">
+      <div class="c-card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <h3>Endereço</h3><p id="cEnd">Poloni — SP. O endereço completo vai junto com a confirmação do horário.</p>
+        <a id="cMap" href="https://www.google.com/maps/search/?api=1&query=Poloni+SP" target="_blank" rel="noopener">Abrir no mapa →</a></div>
+      <div class="c-card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Horários</h3><ul class="hours" id="cHor"><li>Atendimento com hora marcada. Veja os horários livres direto com o Biiel.</li></ul>
+        <a href="#agendar">Agendar agora →</a></div>
+      <div class="c-card rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        <h3>Instagram</h3><p>Corte novo todo dia nos stories. Bora acompanhar: @biiell_cortees</p>
+        <a href="https://www.instagram.com/biiell_cortees/" target="_blank" rel="noopener">Seguir no Instagram →</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big" id="big">Biiel <b>Cort's</b></div>
+    <div class="foot"><span>© <span id="yr"></span> Biiel Cort's · Barbearia em Poloni-SP</span><a href="#top">Voltar ao topo ↑</a></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#agendar" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg><span>Agendar</span>
+</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <div class="lb-top"><span id="lbCap"></span><button class="icon-btn" id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <div class="lb-bot">
+    <button class="icon-btn" id="lbP" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="icon-btn" id="lbN" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div>
+
+<script>
+{
+/* =====================================================================
+   CONFIGURAÇÃO — edite só este bloco. Campo vazio = o site mostra o texto padrão.
+   ===================================================================== */
+const CONFIG = {
+  whatsapp: "5517900000000",          // 55 + DDD + número, só dígitos (TROCAR PELO REAL)
+  endereco: "",                       // ex.: "Rua Tal, 123 — Centro, Poloni-SP"
+  horarios: [],                       // ex.: ["Seg a Sex · 9h às 20h", "Sábado · 8h às 18h", "Domingo · fechado"]
+  precos: {                           // ex.: "Corte & Fade": 35  (número em reais)
+    "Corte & Fade": null, "Barba": null, "Sobrancelha": null,
+    "Platinado": null, "Tranças": null, "Freestyle": null
+  }
+};
+const WHATSAPP = CONFIG.whatsapp.replace(/\D/g, "");
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v % 1 ? 2 : 0 });
+const hasPrice = k => typeof CONFIG.precos[k] === "number";
+document.querySelectorAll("[data-price]").forEach(el => { const k = el.dataset.price; el.textContent = hasPrice(k) ? "a partir de " + brl(CONFIG.precos[k]) : "valor no WhatsApp"; });
+if (Object.keys(CONFIG.precos).some(hasPrice)) document.getElementById("faqPreco").textContent = "Os valores aparecem ao lado de cada serviço, na seção Serviços. Química e tranças podem variar conforme o comprimento do cabelo; o valor final é confirmado no WhatsApp.";
+if (CONFIG.endereco) {
+  document.getElementById("cEnd").textContent = CONFIG.endereco;
+  document.getElementById("cMap").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.endereco);
+  document.getElementById("faqEnd").textContent = "No endereço " + CONFIG.endereco + ". Toque em \"Abrir no mapa\", na seção de contato, para traçar a rota.";
+}
+if (CONFIG.horarios.length) { const ul = document.getElementById("cHor"); ul.textContent = ""; CONFIG.horarios.forEach(h => { const li = document.createElement("li"); li.textContent = h; ul.appendChild(li); }); }
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+$("#yr").textContent = new Date().getFullYear();
+
+/* ---------- preloader ---------- */
+let pct = 0;
+const bar = $("#preBar"), pctEl = $("#prePct");
+const tickPre = setInterval(() => { pct = Math.min(96, pct + Math.random() * 14); bar.style.width = pct + "%"; pctEl.textContent = Math.round(pct) + "%"; }, 110);
+const finish = () => {
+  clearInterval(tickPre); bar.style.width = "100%"; pctEl.textContent = "100%";
+  setTimeout(() => { $("#pre").classList.add("out"); intro(); }, 350);
+};
+let loaded = false;
+addEventListener("load", () => { if (!loaded) { loaded = true; setTimeout(finish, 600); } });
+setTimeout(() => { if (!loaded) { loaded = true; finish(); } }, 3500);
+
+function intro() {
+  const rows = $$(".hero h1 .row>span"), bits = $$(".reveal-hero");
+  if (window.gsap && !reduce) {
+    gsap.to(rows, { y: 0, duration: 1.3, ease: "expo.out", stagger: .12, delay: .15 });
+    gsap.to(bits, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: .1, delay: .5 });
+  } else { rows.concat(bits).forEach(el => { el.style.transform = "none"; el.style.opacity = 1; }); }
+}
+
+/* ---------- hero slideshow ---------- */
+const slides = $$(".slide"), dots = $("#dots"), cap = $("#cap");
+let si = 0, sTimer;
+slides.forEach((s, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", "Foto " + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); });
+const dotEls = [...dots.children];
+function go(i) {
+  slides[si].classList.remove("on"); dotEls[si].classList.remove("on");
+  si = (i + slides.length) % slides.length;
+  slides[si].classList.add("on"); void dotEls[si].offsetWidth; dotEls[si].classList.add("on");
+  cap.textContent = slides[si].dataset.cap;
+  clearTimeout(sTimer); sTimer = setTimeout(() => go(si + 1), 6000);
+}
+go(0);
+
+/* ---------- header ---------- */
+let lastY = 0; const hdr = $("#hdr"), fab = $("#fab"), prog = $("#progress");
+addEventListener("scroll", () => {
+  const y = scrollY;
+  hdr.classList.toggle("solid", y > 30);
+  hdr.classList.toggle("hide", y > 500 && y > lastY && !drawer.classList.contains("open"));
+  fab.classList.toggle("show", y > innerHeight * .7);
+  prog.style.transform = `scaleX(${Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+  lastY = y;
+}, { passive: true });
+
+/* menu ativo */
+const secs = ["servicos", "cortes", "sobre", "agendar", "duvidas", "contato"].map(id => document.getElementById(id));
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$(".menu a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+secs.forEach(s => spy.observe(s));
+
+/* ---------- drawer ---------- */
+const burger = $("#burger"), drawer = $("#drawer");
+const setDrawer = o => { drawer.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : ""; };
+burger.onclick = () => setDrawer(!drawer.classList.contains("open"));
+drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+
+/* ---------- reveal + counters ---------- */
+const countUp = root => root.querySelectorAll("[data-count]:not(.done)").forEach(el => {
+  el.classList.add("done"); const end = +el.dataset.count, t0 = performance.now(), d = 1800;
+  const t = now => { const p = Math.min(1, (now - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(t); };
+  requestAnimationFrame(t);
+});
+const rvObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const sib = [...e.target.parentElement.children].filter(c => c.classList.contains("rv"));
+  e.target.style.transitionDelay = (Math.max(0, sib.indexOf(e.target)) % 6) * .07 + "s";
+  e.target.classList.add("in"); countUp(e.target); rvObs.unobserve(e.target);
+}), { threshold: .12 });
+$$(".rv").forEach(el => rvObs.observe(el));
+const am = $("#aboutMedia");
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { am.classList.add("in"); o.disconnect(); } }), { threshold: .2 }).observe(am);
+
+/* ---------- manifesto words ---------- */
+const man = $("#manifesto");
+const goldWords = ["fé", "detalhe.", "outro."];
+man.innerHTML = man.textContent.trim().split(" ").map(w => `<span class="w${goldWords.includes(w) ? " gold" : ""}">${w.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</span>`).join(" ");
+const words = $$("#manifesto .w");
+const litWords = () => {
+  const r = man.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+  const n = Math.round(p * words.length);
+  words.forEach((w, i) => w.classList.toggle("lit", i < n));
+};
+if (reduce) words.forEach(w => w.classList.add("lit")); else addEventListener("scroll", litWords, { passive: true });
+
+/* ---------- marquee with scroll velocity ---------- */
+const rows = $$(".mq-row"); let mqX = 0, vel = 0, prevY = scrollY;
+function mqLoop() {
+  const dy = scrollY - prevY; prevY = scrollY;
+  vel += (Math.abs(dy) * .08 - vel) * .1;
+  mqX -= (0.6 + vel) ;
+  rows.forEach(r => { const w = r.scrollWidth / 2; const x = ((mqX * +r.dataset.dir) % w + w) % w; r.style.transform = `translateX(${-x}px)`; });
+  if (!reduce) requestAnimationFrame(mqLoop);
+}
+mqLoop();
+
+/* ---------- services: floating preview / accordion ---------- */
+const flt = $("#float"), svcs = $$(".svc");
+svcs.forEach((s, i) => { const im = new Image(); im.src = s.dataset.img; im.alt = ""; im.dataset.i = i; flt.appendChild(im); });
+const fImgs = [...flt.children];
+let fx = 0, fy = 0, tx = 0, ty = 0;
+if (fine) {
+  svcs.forEach((s, i) => {
+    s.addEventListener("pointerenter", () => { flt.classList.add("on"); fImgs.forEach((im, j) => im.classList.toggle("on", j === i)); });
+    s.addEventListener("pointerleave", () => flt.classList.remove("on"));
+  });
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  (function fl() { fx += (tx - fx) * .12; fy += (ty - fy) * .12; flt.style.left = fx + "px"; flt.style.top = fy + "px"; requestAnimationFrame(fl); })();
+}
+svcs.forEach(s => s.addEventListener("click", e => {
+  if (e.target.closest(".go")) { preselect(s.dataset.svc); return; }
+  if (!fine) { const o = s.classList.contains("open"); svcs.forEach(x => x.classList.remove("open")); s.classList.toggle("open", !o); }
+  else { preselect(s.dataset.svc); location.hash = "agendar"; }
+}));
+
+/* ---------- gallery ---------- */
+const track = $("#track"), cards = $$(".card"), gCount = $("#galCount");
+const pad = n => String(n).padStart(2, "0");
+const curCard = () => { const c = track.getBoundingClientRect().left + track.clientWidth / 2; let best = 0, bd = 1e9; cards.forEach((k, i) => { const r = k.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - c); if (d < bd) { bd = d; best = i; } }); return best; };
+const toCard = i => cards[Math.max(0, Math.min(cards.length - 1, i))].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+track.addEventListener("scroll", () => { gCount.textContent = pad(curCard() + 1) + " / " + pad(cards.length); }, { passive: true });
+$("#gPrev").onclick = () => toCard(curCard() - 1);
+$("#gNext").onclick = () => toCard(curCard() + 1);
+track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); toCard(curCard() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); toCard(curCard() - 1); } });
+/* drag to scroll (desktop) */
+let down = false, sx = 0, sl = 0, moved = false;
+track.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.style.scrollSnapType = "none"; });
+addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; track.scrollLeft = sl - dx; });
+addEventListener("pointerup", () => { if (!down) return; down = false; track.style.scrollSnapType = ""; toCard(curCard()); });
+/* ghost word parallax */
+const ghost = $("#ghost");
+addEventListener("scroll", () => { const r = $("#cortes").getBoundingClientRect(); ghost.style.transform = `translateX(${(r.top) * .3}px)`; }, { passive: true });
+
+/* ---------- lightbox ---------- */
+const lb = $("#lb"), lbImg = $("#lbImg"), lbCap = $("#lbCap"); let li = 0;
+const show = i => {
+  li = (i + cards.length) % cards.length; const im = cards[li].querySelector("img");
+  lbImg.classList.remove("ready"); lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt;
+  lbCap.textContent = pad(li + 1) + " / " + pad(cards.length) + " — " + cards[li].querySelector("h3").textContent;
+  requestAnimationFrame(() => requestAnimationFrame(() => lbImg.classList.add("ready")));
+};
+cards.forEach((c, i) => c.addEventListener("click", () => { if (moved) return; show(i); lb.classList.add("open"); document.body.style.overflow = "hidden"; $("#lbX").focus(); }));
+const closeLb = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+$("#lbX").onclick = closeLb; $("#lbP").onclick = () => show(li - 1); $("#lbN").onclick = () => show(li + 1);
+lb.addEventListener("click", e => { if (e.target.classList.contains("lb-stage")) closeLb(); });
+addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") show(li - 1); if (e.key === "ArrowRight") show(li + 1); });
+let tsx = 0; lb.addEventListener("touchstart", e => tsx = e.touches[0].clientX, { passive: true });
+lb.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - tsx; if (Math.abs(d) > 50) show(li + (d < 0 ? 1 : -1)); });
+
+/* ---------- faq: um aberto por vez ---------- */
+$$(".faq details").forEach(d => d.addEventListener("toggle", () => { if (d.open) $$(".faq details").forEach(o => { if (o !== d) o.open = false; }); }));
+
+/* ---------- booking ---------- */
+const SERVICES = ["Corte & Fade", "Barba", "Sobrancelha", "Platinado", "Tranças", "Freestyle"];
+const PERIODS = ["Manhã", "Tarde", "Noite"];
+const state = { svc: new Set(), day: null, per: null };
+const svcChips = $("#svcChips"), daysEl = $("#days"), perEl = $("#periods");
+const mkBtn = (cls, html, on) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.innerHTML = html; b.setAttribute("aria-pressed", "false"); b.onclick = on; return b; };
+SERVICES.forEach(s => svcChips.appendChild(mkBtn("chip", s + (hasPrice(s) ? ` <span style="opacity:.7;font-weight:500">· ${brl(CONFIG.precos[s])}</span>` : ""), function () { state.svc.has(s) ? state.svc.delete(s) : state.svc.add(s); this.setAttribute("aria-pressed", state.svc.has(s)); render(); })));
+const wd = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+for (let i = 0; i < 7; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  const label = i === 0 ? "Hoje" : i === 1 ? "Amanhã" : wd[d.getDay()];
+  const full = (i < 2 ? label + ", " : wd[d.getDay()] + ", ") + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  const b = mkBtn("day", `<small>${label}</small><b>${d.getDate()}</b>`, function () { $$(".day").forEach(x => x.setAttribute("aria-pressed", "false")); this.setAttribute("aria-pressed", "true"); state.day = full; render(); });
+  b.setAttribute("aria-label", full);
+  daysEl.appendChild(b);
+}
+PERIODS.forEach(p => perEl.appendChild(mkBtn("chip", p, function () { $$("#periods .chip").forEach(x => x.setAttribute("aria-pressed", "false")); this.setAttribute("aria-pressed", "true"); state.per = p; render(); })));
+const nome = $("#nome"); nome.addEventListener("input", render);
+function setDD(el, v) { el.textContent = v || "escolha acima"; el.classList.toggle("empty", !v); }
+function render() {
+  const svc = [...state.svc].join(" + ");
+  setDD($("#sSvc"), svc); setDD($("#sDay"), state.day); setDD($("#sPer"), state.per);
+  $("#st1").classList.toggle("done", !!svc); $("#st2").classList.toggle("done", !!state.day); $("#st3").classList.toggle("done", !!state.per);
+  const sel = [...state.svc], allP = sel.length && sel.every(hasPrice);
+  $("#sTotRow").hidden = !allP;
+  if (allP) $("#sTot").textContent = "a partir de " + brl(sel.reduce((a, k) => a + CONFIG.precos[k], 0));
+  const ok = svc && state.day && state.per, btn = $("#sendWa");
+  btn.setAttribute("aria-disabled", !ok);
+  $("#hint").textContent = ok ? "Abre o WhatsApp com a mensagem pronta" : "Escolha serviço, dia e período para liberar";
+  const n = nome.value.trim();
+  const msg = `Olá Biiel! ${n ? "Aqui é " + n + ". " : ""}Quero agendar:\n✂️ ${svc}\n📅 ${state.day}\n🕐 ${state.per}\nVocê tem horário?`;
+  btn.href = ok ? "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg) : "#";
+}
+function preselect(name) {
+  if (!state.svc.has(name)) { state.svc.add(name); const b = [...svcChips.children].find(c => c.textContent.split(" · ")[0] === name); if (b) b.setAttribute("aria-pressed", "true"); render(); }
+}
+render();
+fab.addEventListener("click", e => { /* fab rola até o agendamento */ });
+
+/* ---------- cursor + magnet ---------- */
+if (fine && !reduce) {
+  const cur = $("#cur"); let cx = 0, cy = 0, kx = 0, ky = 0;
+  addEventListener("pointermove", e => { cx = e.clientX; cy = e.clientY; }, { passive: true });
+  (function ck() { kx += (cx - kx) * .25; ky += (cy - ky) * .25; cur.style.left = kx + "px"; cur.style.top = ky + "px"; requestAnimationFrame(ck); })();
+  $$("a,button,.card").forEach(el => { el.addEventListener("pointerenter", () => cur.classList.add("big")); el.addEventListener("pointerleave", () => cur.classList.remove("big")); });
+  $$(".magnet").forEach(m => {
+    m.addEventListener("pointermove", e => { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    m.addEventListener("pointerleave", () => m.style.transform = "");
+  });
+} else { $("#cur").remove(); }
+
+/* ---------- GSAP scroll extras (desktop) ---------- */
+addEventListener("load", () => {
+  if (!window.gsap || !window.ScrollTrigger || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.to("#slides", { yPercent: 18, scale: 1.08, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".hero-in", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".hero", start: "40% top", end: "bottom top", scrub: true } });
+  gsap.from("#big", { xPercent: 20, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: true } });
+  if (matchMedia("(min-width:1024px)").matches) {
+    const dist = () => track.scrollWidth - track.clientWidth;
+    track.style.overflowX = "hidden"; track.style.scrollSnapType = "none";
+    ScrollTrigger.create({ trigger: "#galPin", start: "top top", end: () => "+=" + dist(), pin: true, scrub: .6, invalidateOnRefresh: true,
+      onUpdate: st => { track.scrollLeft = st.progress * dist(); gCount.textContent = pad(curCard() + 1) + " / " + pad(cards.length); } });
+    const jump = i => { const st = ScrollTrigger.getAll().find(s => s.pin); if (!st) return; const k = Math.max(0, Math.min(cards.length - 1, i)); scrollTo({ top: st.start + (st.end - st.start) * (k / (cards.length - 1)), behavior: "smooth" }); };
+    $("#gPrev").onclick = () => jump(curCard() - 1); $("#gNext").onclick = () => jump(curCard() + 1);
+  }
+});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+</body>
+</html>
